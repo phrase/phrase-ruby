@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 **branch** | **String** | specify the branch to use | [optional] 
 **locale_id** | **String** | Locale. Can be the name or id of the locale. Preferred is id | [optional] 
 **key_id** | **String** | Key | [optional] 
-**content** | **String** | Translation content | [optional] 
+**content** | **String** | Translation content. Send an empty string or &#x60;null&#x60; to create the translation with empty content. The Phrase CLI drops &#x60;null&#x60; values before sending, so use an empty string there. | [optional] 
 **plural_suffix** | **String** | Plural suffix. Can be one of: zero, one, two, few, many, other. Must be specified if the key associated to the translation is pluralized. | [optional] 
 **unverified** | **Boolean** | Indicates whether translation is unverified. Part of the [Advanced Workflows](https://support.phrase.com/hc/en-us/articles/5784094755484) feature. | [optional] 
 **excluded** | **Boolean** | Indicates whether translation is excluded. | [optional] 
