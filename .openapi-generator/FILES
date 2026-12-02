@@ -159,6 +159,7 @@ docs/LocaleDownloadResult.md
 docs/LocaleDownloadsApi.md
 docs/LocalePreview.md
 docs/LocalePreview1.md
+docs/LocalePreviewGlobal.md
 docs/LocaleReport.md
 docs/LocaleStatistics.md
 docs/LocaleTeamPreview.md
@@ -513,6 +514,7 @@ lib/phrase/models/locale_download_params.rb
 lib/phrase/models/locale_download_result.rb
 lib/phrase/models/locale_preview.rb
 lib/phrase/models/locale_preview1.rb
+lib/phrase/models/locale_preview_global.rb
 lib/phrase/models/locale_report.rb
 lib/phrase/models/locale_statistics.rb
 lib/phrase/models/locale_team_preview.rb
@@ -829,6 +831,7 @@ spec/models/locale_download_params_spec.rb
 spec/models/locale_download_result_spec.rb
 spec/models/locale_download_spec.rb
 spec/models/locale_preview1_spec.rb
+spec/models/locale_preview_global_spec.rb
 spec/models/locale_preview_spec.rb
 spec/models/locale_report_spec.rb
 spec/models/locale_spec.rb

@@ -28,7 +28,7 @@ module Phrase
       {
         :'id' => :'String',
         :'job_template' => :'JobTemplatePreview',
-        :'locale' => :'LocalePreview',
+        :'locale' => :'LocalePreviewGlobal',
         :'users' => :'Array<LocaleUserPreview>',
         :'teams' => :'Array<LocaleTeamPreview>'
       }

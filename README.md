@@ -560,6 +560,7 @@ Class | Method | HTTP request | Description
  - [Phrase::LocaleDownloadResult](docs/LocaleDownloadResult.md)
  - [Phrase::LocalePreview](docs/LocalePreview.md)
  - [Phrase::LocalePreview1](docs/LocalePreview1.md)
+ - [Phrase::LocalePreviewGlobal](docs/LocalePreviewGlobal.md)
  - [Phrase::LocaleReport](docs/LocaleReport.md)
  - [Phrase::LocaleStatistics](docs/LocaleStatistics.md)
  - [Phrase::LocaleTeamPreview](docs/LocaleTeamPreview.md)
