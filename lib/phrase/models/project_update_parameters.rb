@@ -107,6 +107,9 @@ module Phrase
     # (Optional) CLDR plural-rule version used by the project. Pass `legacy` for pre-CLDR pluralization behaviour, or a CLDR version string such as `cldr48`. Also used as the default version for the ICU skeleton endpoint (`POST /icu/skeleton`) when its own `cldr_version` parameter is omitted.
     attr_accessor :cldr_version
 
+    # Identifier of a Content group to connect to this project. Send an empty string to remove the content group. The group must be a user group within the account's organization; system groups are not allowed. Omitting this field leaves the content group unchanged. An unchanged value is not re-verified against Control Hub. 
+    attr_accessor :content_group_id
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -166,7 +169,8 @@ module Phrase
         :'smart_suggest_use_glossary' => :'smart_suggest_use_glossary',
         :'smart_suggest_use_machine_translation' => :'smart_suggest_use_machine_translation',
         :'translation_keys_sort_collation' => :'translation_keys_sort_collation',
-        :'cldr_version' => :'cldr_version'
+        :'cldr_version' => :'cldr_version',
+        :'content_group_id' => :'content_group_id'
       }
     end
 
@@ -207,7 +211,8 @@ module Phrase
         :'smart_suggest_use_glossary' => :'Boolean',
         :'smart_suggest_use_machine_translation' => :'Boolean',
         :'translation_keys_sort_collation' => :'String',
-        :'cldr_version' => :'String'
+        :'cldr_version' => :'String',
+        :'content_group_id' => :'String'
       }
     end
 
@@ -215,6 +220,7 @@ module Phrase
     def self.openapi_nullable
       Set.new([
         :'point_of_contact',
+        :'content_group_id'
       ])
     end
 
@@ -378,6 +384,10 @@ module Phrase
       if attributes.key?(:'cldr_version')
         self.cldr_version = attributes[:'cldr_version']
       end
+
+      if attributes.key?(:'content_group_id')
+        self.content_group_id = attributes[:'content_group_id']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -456,7 +466,8 @@ module Phrase
           smart_suggest_use_glossary == o.smart_suggest_use_glossary &&
           smart_suggest_use_machine_translation == o.smart_suggest_use_machine_translation &&
           translation_keys_sort_collation == o.translation_keys_sort_collation &&
-          cldr_version == o.cldr_version
+          cldr_version == o.cldr_version &&
+          content_group_id == o.content_group_id
     end
 
     # @see the `==` method
@@ -468,7 +479,7 @@ module Phrase
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [account_id, name, point_of_contact, main_format, media, shares_translation_memory, tm_ids, term_base_ids, project_image, remove_project_image, workflow, machine_translation_enabled, enable_branching, protect_master_branch, enable_all_data_type_translation_keys_for_translators, enable_icu_message_format, zero_plural_form_enabled, autotranslate_enabled, autotranslate_check_new_translation_keys, autotranslate_check_new_uploads, autotranslate_check_new_locales, autotranslate_mark_as_unverified, autotranslate_use_machine_translation, autotranslate_use_translation_memory, autotranslate_overwrite_unverified_translations, fallback_for_unverified_translations, default_encoding, placeholder_styles, autocomplete_job_enabled, job_locking_enabled, smart_suggest_enabled, smart_suggest_use_glossary, smart_suggest_use_machine_translation, translation_keys_sort_collation, cldr_version].hash
+      [account_id, name, point_of_contact, main_format, media, shares_translation_memory, tm_ids, term_base_ids, project_image, remove_project_image, workflow, machine_translation_enabled, enable_branching, protect_master_branch, enable_all_data_type_translation_keys_for_translators, enable_icu_message_format, zero_plural_form_enabled, autotranslate_enabled, autotranslate_check_new_translation_keys, autotranslate_check_new_uploads, autotranslate_check_new_locales, autotranslate_mark_as_unverified, autotranslate_use_machine_translation, autotranslate_use_translation_memory, autotranslate_overwrite_unverified_translations, fallback_for_unverified_translations, default_encoding, placeholder_styles, autocomplete_job_enabled, job_locking_enabled, smart_suggest_enabled, smart_suggest_use_glossary, smart_suggest_use_machine_translation, translation_keys_sort_collation, cldr_version, content_group_id].hash
     end
 
     # Builds the object from hash

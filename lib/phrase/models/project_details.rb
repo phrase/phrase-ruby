@@ -72,6 +72,9 @@ module Phrase
 
     attr_accessor :note
 
+    # Identifier of the Content group connected to this project. Returns null when no content group is set. For branch projects, the value is inherited from the main project. 
+    attr_accessor :content_group_id
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -131,7 +134,8 @@ module Phrase
         :'job_locking_enabled' => :'job_locking_enabled',
         :'placeholder_styles' => :'placeholder_styles',
         :'branch' => :'branch',
-        :'note' => :'note'
+        :'note' => :'note',
+        :'content_group_id' => :'content_group_id'
       }
     end
 
@@ -172,13 +176,15 @@ module Phrase
         :'job_locking_enabled' => :'Boolean',
         :'placeholder_styles' => :'Array<String>',
         :'branch' => :'Branch',
-        :'note' => :'Note'
+        :'note' => :'Note',
+        :'content_group_id' => :'String'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'content_group_id'
       ])
     end
 
@@ -345,6 +351,10 @@ module Phrase
       if attributes.key?(:'note')
         self.note = attributes[:'note']
       end
+
+      if attributes.key?(:'content_group_id')
+        self.content_group_id = attributes[:'content_group_id']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -411,7 +421,8 @@ module Phrase
           job_locking_enabled == o.job_locking_enabled &&
           placeholder_styles == o.placeholder_styles &&
           branch == o.branch &&
-          note == o.note
+          note == o.note &&
+          content_group_id == o.content_group_id
     end
 
     # @see the `==` method
@@ -423,7 +434,7 @@ module Phrase
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, slug, main_format, project_image_url, media, account, space, point_of_contact, created_at, updated_at, shares_translation_memory, machine_translation_enabled, zero_plural_form_enabled, enable_all_data_type_translation_keys_for_translators, enable_icu_message_format, enable_branching, protect_master_branch, autotranslate_enabled, autotranslate_check_new_translation_keys, autotranslate_check_new_uploads, autotranslate_check_new_locales, autotranslate_mark_as_unverified, autotranslate_use_machine_translation, autotranslate_use_translation_memory, autotranslate_overwrite_unverified_translations, fallback_for_unverified_translations, autocomplete_job_enabled, default_encoding, cldr_version, translation_keys_sort_collation, job_locking_enabled, placeholder_styles, branch, note].hash
+      [id, name, slug, main_format, project_image_url, media, account, space, point_of_contact, created_at, updated_at, shares_translation_memory, machine_translation_enabled, zero_plural_form_enabled, enable_all_data_type_translation_keys_for_translators, enable_icu_message_format, enable_branching, protect_master_branch, autotranslate_enabled, autotranslate_check_new_translation_keys, autotranslate_check_new_uploads, autotranslate_check_new_locales, autotranslate_mark_as_unverified, autotranslate_use_machine_translation, autotranslate_use_translation_memory, autotranslate_overwrite_unverified_translations, fallback_for_unverified_translations, autocomplete_job_enabled, default_encoding, cldr_version, translation_keys_sort_collation, job_locking_enabled, placeholder_styles, branch, note, content_group_id].hash
     end
 
     # Builds the object from hash

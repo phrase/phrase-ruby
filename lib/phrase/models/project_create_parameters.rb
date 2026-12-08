@@ -110,6 +110,9 @@ module Phrase
     # (Optional) List of placeholder styles enabled for the project.
     attr_accessor :placeholder_styles
 
+    # Identifier of a Content group to connect to this project. The group must be a user group within the account's organization; system groups are not allowed. Omit to create the project without a content group. 
+    attr_accessor :content_group_id
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -170,7 +173,8 @@ module Phrase
         :'translation_keys_sort_collation' => :'translation_keys_sort_collation',
         :'default_encoding' => :'default_encoding',
         :'cldr_version' => :'cldr_version',
-        :'placeholder_styles' => :'placeholder_styles'
+        :'placeholder_styles' => :'placeholder_styles',
+        :'content_group_id' => :'content_group_id'
       }
     end
 
@@ -212,13 +216,15 @@ module Phrase
         :'translation_keys_sort_collation' => :'String',
         :'default_encoding' => :'String',
         :'cldr_version' => :'String',
-        :'placeholder_styles' => :'Array<String>'
+        :'placeholder_styles' => :'Array<String>',
+        :'content_group_id' => :'String'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
+        :'content_group_id'
       ])
     end
 
@@ -386,6 +392,10 @@ module Phrase
           self.placeholder_styles = value
         end
       end
+
+      if attributes.key?(:'content_group_id')
+        self.content_group_id = attributes[:'content_group_id']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -470,7 +480,8 @@ module Phrase
           translation_keys_sort_collation == o.translation_keys_sort_collation &&
           default_encoding == o.default_encoding &&
           cldr_version == o.cldr_version &&
-          placeholder_styles == o.placeholder_styles
+          placeholder_styles == o.placeholder_styles &&
+          content_group_id == o.content_group_id
     end
 
     # @see the `==` method
@@ -482,7 +493,7 @@ module Phrase
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, main_format, media, shares_translation_memory, tm_ids, term_base_ids, project_image, remove_project_image, account_id, point_of_contact, source_project_id, workflow, machine_translation_enabled, enable_branching, protect_master_branch, enable_all_data_type_translation_keys_for_translators, enable_icu_message_format, zero_plural_form_enabled, autotranslate_enabled, autotranslate_check_new_translation_keys, autotranslate_check_new_uploads, autotranslate_check_new_locales, autotranslate_mark_as_unverified, autotranslate_use_machine_translation, autotranslate_use_translation_memory, autotranslate_overwrite_unverified_translations, fallback_for_unverified_translations, autocomplete_job_enabled, job_locking_enabled, smart_suggest_enabled, smart_suggest_use_glossary, smart_suggest_use_machine_translation, translation_keys_sort_collation, default_encoding, cldr_version, placeholder_styles].hash
+      [name, main_format, media, shares_translation_memory, tm_ids, term_base_ids, project_image, remove_project_image, account_id, point_of_contact, source_project_id, workflow, machine_translation_enabled, enable_branching, protect_master_branch, enable_all_data_type_translation_keys_for_translators, enable_icu_message_format, zero_plural_form_enabled, autotranslate_enabled, autotranslate_check_new_translation_keys, autotranslate_check_new_uploads, autotranslate_check_new_locales, autotranslate_mark_as_unverified, autotranslate_use_machine_translation, autotranslate_use_translation_memory, autotranslate_overwrite_unverified_translations, fallback_for_unverified_translations, autocomplete_job_enabled, job_locking_enabled, smart_suggest_enabled, smart_suggest_use_glossary, smart_suggest_use_machine_translation, translation_keys_sort_collation, default_encoding, cldr_version, placeholder_styles, content_group_id].hash
     end
 
     # Builds the object from hash

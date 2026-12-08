@@ -39,6 +39,7 @@ Name | Type | Description | Notes
 **placeholder_styles** | **Array&lt;String&gt;** |  | [optional] 
 **branch** | [**Branch**](Branch.md) |  | [optional] 
 **note** | [**Note**](Note.md) |  | [optional] 
+**content_group_id** | **String** | Identifier of the Content group connected to this project. Returns null when no content group is set. For branch projects, the value is inherited from the main project.  | [optional] 
 
 ## Code Sample
 
@@ -79,7 +80,8 @@ instance = Phrase::ProjectDetails.new(id: nil,
                                  job_locking_enabled: false,
                                  placeholder_styles: ["rails_i18n","java_properties"],
                                  branch: nil,
-                                 note: nil)
+                                 note: nil,
+                                 content_group_id: 'b4f1e2a3-1234-5678-abcd-ef0123456789')
 ```
 
 
