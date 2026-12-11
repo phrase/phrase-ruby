@@ -8,6 +8,9 @@ module Phrase
     # Code of the user to assign as owner. Requires `manage_github_sync?` permission on the project; returns `403` if not satisfied. 
     attr_accessor :owner_id
 
+    # New access token for the sync. Only accepted for syncs that connect via a personal or self-hosted access token. The new token must be able to access the same repository the sync is already configured for. Never returned in the response. 
+    attr_accessor :access_token
+
     # Replaces the current set of automatic export triggers. Requires `manage_github_sync?` permission on the project and the automatic export feature to be enabled for the account. Accepted values: `schedule`, `branch_merged`, `job_completed`. 
     attr_accessor :export_triggers
 
@@ -40,6 +43,7 @@ module Phrase
       {
         :'name' => :'name',
         :'owner_id' => :'owner_id',
+        :'access_token' => :'access_token',
         :'export_triggers' => :'export_triggers',
         :'export_schedule' => :'export_schedule'
       }
@@ -50,6 +54,7 @@ module Phrase
       {
         :'name' => :'String',
         :'owner_id' => :'String',
+        :'access_token' => :'String',
         :'export_triggers' => :'Array<String>',
         :'export_schedule' => :'RepoSyncUpdateParametersExportSchedule'
       }
@@ -84,6 +89,10 @@ module Phrase
         self.owner_id = attributes[:'owner_id']
       end
 
+      if attributes.key?(:'access_token')
+        self.access_token = attributes[:'access_token']
+      end
+
       if attributes.key?(:'export_triggers')
         if (value = attributes[:'export_triggers']).is_a?(Array)
           self.export_triggers = value
@@ -115,6 +124,7 @@ module Phrase
       self.class == o.class &&
           name == o.name &&
           owner_id == o.owner_id &&
+          access_token == o.access_token &&
           export_triggers == o.export_triggers &&
           export_schedule == o.export_schedule
     end
@@ -128,7 +138,7 @@ module Phrase
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, owner_id, export_triggers, export_schedule].hash
+      [name, owner_id, access_token, export_triggers, export_schedule].hash
     end
 
     # Builds the object from hash
