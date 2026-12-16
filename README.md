@@ -490,6 +490,7 @@ Class | Method | HTTP request | Description
  - [Phrase::ErrorError](docs/ErrorError.md)
  - [Phrase::FigmaAttachment](docs/FigmaAttachment.md)
  - [Phrase::FigmaAttachmentCreateParameters](docs/FigmaAttachmentCreateParameters.md)
+ - [Phrase::FigmaAttachmentKeysCreateParameters](docs/FigmaAttachmentKeysCreateParameters.md)
  - [Phrase::FigmaAttachmentUpdateParameters](docs/FigmaAttachmentUpdateParameters.md)
  - [Phrase::Format](docs/Format.md)
  - [Phrase::Glossary](docs/Glossary.md)

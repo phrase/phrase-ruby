@@ -22,13 +22,12 @@ describe 'KeysFigmaAttachmentsApi' do
 
   # unit tests for figma_attachment_attach_to_key
   # Attach the Figma attachment to a key
-  # Attach the Figma attachment to a key
+  # Attach the Figma attachment to a key.
   # @param project_id Project ID
   # @param figma_attachment_id Figma attachment ID
-  # @param id ID
+  # @param figma_attachment_keys_create_parameters 
   # @param [Hash] opts the optional parameters
   # @option opts [String] :x_phrase_app_otp Two-Factor-Authentication token (optional)
-  # @option opts [String] :branch specify the branch to use
   # @return [nil]
   describe 'figma_attachment_attach_to_key test' do
     it 'should work' do

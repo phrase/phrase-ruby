@@ -71,6 +71,7 @@ docs/Error.md
 docs/ErrorError.md
 docs/FigmaAttachment.md
 docs/FigmaAttachmentCreateParameters.md
+docs/FigmaAttachmentKeysCreateParameters.md
 docs/FigmaAttachmentUpdateParameters.md
 docs/FigmaAttachmentsApi.md
 docs/Format.md
@@ -444,6 +445,7 @@ lib/phrase/models/error.rb
 lib/phrase/models/error_error.rb
 lib/phrase/models/figma_attachment.rb
 lib/phrase/models/figma_attachment_create_parameters.rb
+lib/phrase/models/figma_attachment_keys_create_parameters.rb
 lib/phrase/models/figma_attachment_update_parameters.rb
 lib/phrase/models/format.rb
 lib/phrase/models/glossary.rb
@@ -762,6 +764,7 @@ spec/models/document_spec.rb
 spec/models/error_error_spec.rb
 spec/models/error_spec.rb
 spec/models/figma_attachment_create_parameters_spec.rb
+spec/models/figma_attachment_keys_create_parameters_spec.rb
 spec/models/figma_attachment_spec.rb
 spec/models/figma_attachment_update_parameters_spec.rb
 spec/models/format_spec.rb

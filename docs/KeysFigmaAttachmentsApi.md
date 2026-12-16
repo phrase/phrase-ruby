@@ -11,11 +11,11 @@ Method | HTTP request | Description
 
 ## figma_attachment_attach_to_key
 
-> figma_attachment_attach_to_key(project_id, figma_attachment_id, id, opts)
+> figma_attachment_attach_to_key(project_id, figma_attachment_id, figma_attachment_keys_create_parameters, opts)
 
 Attach the Figma attachment to a key
 
-Attach the Figma attachment to a key
+Attach the Figma attachment to a key.
 
 ### Example
 
@@ -36,15 +36,14 @@ end
 api_instance = Phrase::KeysFigmaAttachmentsApi.new
 project_id = 'project_id_example' # String | Project ID
 figma_attachment_id = 'figma_attachment_id_example' # String | Figma attachment ID
-id = 'id_example' # String | ID
+figma_attachment_keys_create_parameters = Phrase::FigmaAttachmentKeysCreateParameters.new({id: 'abcd1234abcd1234abcd1234abcd1234'}) # FigmaAttachmentKeysCreateParameters | 
 opts = {
-  x_phrase_app_otp: 'x_phrase_app_otp_example', # String | Two-Factor-Authentication token (optional)
-  branch: 'my-feature-branch' # String | specify the branch to use
+  x_phrase_app_otp: 'x_phrase_app_otp_example' # String | Two-Factor-Authentication token (optional)
 }
 
 begin
   #Attach the Figma attachment to a key
-  api_instance.figma_attachment_attach_to_key(project_id, figma_attachment_id, id, opts)
+  api_instance.figma_attachment_attach_to_key(project_id, figma_attachment_id, figma_attachment_keys_create_parameters, opts)
 rescue Phrase::ApiError => e
   puts "Exception when calling KeysFigmaAttachmentsApi->figma_attachment_attach_to_key: #{e}"
 end
@@ -57,9 +56,8 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **project_id** | **String**| Project ID | 
  **figma_attachment_id** | **String**| Figma attachment ID | 
- **id** | **String**| ID | 
+ **figma_attachment_keys_create_parameters** | [**FigmaAttachmentKeysCreateParameters**](FigmaAttachmentKeysCreateParameters.md)|  | 
  **x_phrase_app_otp** | **String**| Two-Factor-Authentication token (optional) | [optional] 
- **branch** | **String**| specify the branch to use | [optional] 
 
 ### Return type
 
@@ -71,8 +69,8 @@ Response<(nil (empty response body))>
 
 ### HTTP request headers
 
-- **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Content-Type**: application/json
+- **Accept**: application/json
 
 
 ## figma_attachment_detach_from_key
