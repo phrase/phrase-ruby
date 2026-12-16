@@ -88,7 +88,7 @@ module Phrase
     end
 
     # Detach the Figma attachment from a key
-    # Detach the Figma attachment from a key
+    # Detach the Figma attachment from a key.
     # @param project_id [String] Project ID
     # @param figma_attachment_id [String] Figma attachment ID
     # @param id [String] ID
@@ -102,7 +102,7 @@ module Phrase
     end
 
     # Detach the Figma attachment from a key
-    # Detach the Figma attachment from a key
+    # Detach the Figma attachment from a key.
     # @param project_id [String] Project ID
     # @param figma_attachment_id [String] Figma attachment ID
     # @param id [String] ID
@@ -135,6 +135,8 @@ module Phrase
 
       # header parameters
       header_params = opts[:header_params] || {}
+      # HTTP header 'Accept' (if needed)
+      header_params['Accept'] = @api_client.select_header_accept(['application/json'])
       header_params[:'X-PhraseApp-OTP'] = opts[:'x_phrase_app_otp'] if !opts[:'x_phrase_app_otp'].nil?
 
       # form parameters

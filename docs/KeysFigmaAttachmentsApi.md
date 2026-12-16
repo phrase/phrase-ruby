@@ -79,7 +79,7 @@ Response<(nil (empty response body))>
 
 Detach the Figma attachment from a key
 
-Detach the Figma attachment from a key
+Detach the Figma attachment from a key.
 
 ### Example
 
@@ -136,5 +136,5 @@ Response<(nil (empty response body))>
 ### HTTP request headers
 
 - **Content-Type**: Not defined
-- **Accept**: Not defined
+- **Accept**: application/json
 

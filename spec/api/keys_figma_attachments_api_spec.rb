@@ -37,7 +37,7 @@ describe 'KeysFigmaAttachmentsApi' do
 
   # unit tests for figma_attachment_detach_from_key
   # Detach the Figma attachment from a key
-  # Detach the Figma attachment from a key
+  # Detach the Figma attachment from a key.
   # @param project_id Project ID
   # @param figma_attachment_id Figma attachment ID
   # @param id ID
