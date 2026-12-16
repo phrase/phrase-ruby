@@ -28,8 +28,8 @@ describe 'ScreenshotsApi' do
   # @param [Hash] opts the optional parameters
   # @option opts [String] :x_phrase_app_otp Two-Factor-Authentication token (optional)
   # @option opts [String] :branch specify the branch to use
-  # @option opts [String] :name Display name for the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename.
-  # @option opts [String] :description Optional free-text description of the screenshot.
+  # @option opts [String] :name Display name of the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename.
+  # @option opts [String] :description Description of the screenshot. Optional.
   # @return [Screenshot]
   describe 'screenshot_create test' do
     it 'should work' do
@@ -69,7 +69,7 @@ describe 'ScreenshotsApi' do
 
   # unit tests for screenshot_update
   # Update a screenshot
-  # Update an existing screenshot.
+  # Updates the name or description of an existing screenshot. Omitted fields stay unchanged. The image file and the screenshot markers cannot be changed through this endpoint; to replace the image, delete the screenshot and create a new one. The name must be unique within the project (case-insensitive). 
   # @param project_id Project ID
   # @param id ID
   # @param screenshot_update_parameters 

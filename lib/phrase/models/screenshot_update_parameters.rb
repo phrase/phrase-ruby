@@ -5,13 +5,13 @@ module Phrase
     # specify the branch to use
     attr_accessor :branch
 
-    # Name of the screenshot
+    # Display name of the screenshot. Must be unique within the project (case-insensitive). Must not be empty. Omit to leave unchanged.
     attr_accessor :name
 
     # Description of the screenshot. Send an empty string or `null` to clear the value; omit the field to leave it unchanged. The Phrase CLI drops `null` values before sending, so use an empty string there.
     attr_accessor :description
 
-    # Screenshot file
+    # Ignored. The image file of an existing screenshot cannot be changed; delete the screenshot and create a new one instead.
     attr_accessor :filename
 
     # Attribute mapping from ruby-style variable name to JSON key.

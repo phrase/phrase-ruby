@@ -14,8 +14,8 @@ module Phrase
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_phrase_app_otp Two-Factor-Authentication token (optional)
     # @option opts [String] :branch specify the branch to use
-    # @option opts [String] :name Display name for the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename.
-    # @option opts [String] :description Optional free-text description of the screenshot.
+    # @option opts [String] :name Display name of the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename.
+    # @option opts [String] :description Description of the screenshot. Optional.
     # @return [Screenshot]
     def screenshot_create(project_id, filename, opts = {})
       data, _status_code, _headers = screenshot_create_with_http_info(project_id, filename, opts)
@@ -29,8 +29,8 @@ module Phrase
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_phrase_app_otp Two-Factor-Authentication token (optional)
     # @option opts [String] :branch specify the branch to use
-    # @option opts [String] :name Display name for the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename.
-    # @option opts [String] :description Optional free-text description of the screenshot.
+    # @option opts [String] :name Display name of the screenshot. Must be unique within the project (case-insensitive). When omitted, the name is derived from the uploaded filename.
+    # @option opts [String] :description Description of the screenshot. Optional.
     # @return [Array<(Response<(Screenshot)>, Integer, Hash)>] Response<(Screenshot)> data, response status code and response headers
     def screenshot_create_with_http_info(project_id, filename, opts = {})
       if @api_client.config.debugging
@@ -242,7 +242,7 @@ module Phrase
     end
 
     # Update a screenshot
-    # Update an existing screenshot.
+    # Updates the name or description of an existing screenshot. Omitted fields stay unchanged. The image file and the screenshot markers cannot be changed through this endpoint; to replace the image, delete the screenshot and create a new one. The name must be unique within the project (case-insensitive). 
     # @param project_id [String] Project ID
     # @param id [String] ID
     # @param screenshot_update_parameters [ScreenshotUpdateParameters] 
@@ -255,7 +255,7 @@ module Phrase
     end
 
     # Update a screenshot
-    # Update an existing screenshot.
+    # Updates the name or description of an existing screenshot. Omitted fields stay unchanged. The image file and the screenshot markers cannot be changed through this endpoint; to replace the image, delete the screenshot and create a new one. The name must be unique within the project (case-insensitive). 
     # @param project_id [String] Project ID
     # @param id [String] ID
     # @param screenshot_update_parameters [ScreenshotUpdateParameters] 
