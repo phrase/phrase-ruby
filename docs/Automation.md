@@ -18,7 +18,7 @@ Name | Type | Description | Notes
 **tags** | **Array&lt;String&gt;** |  | [optional] 
 **cron_schedule** | **String** |  | [optional] 
 **time_zone** | **String** |  | [optional] 
-**account** | [**Account**](Account.md) |  | [optional] 
+**minimum_key_count** | **Integer** | Minimum number of keys a scheduled run needs to create a job. Only set for &#x60;schedule&#x60; automations. | [optional] 
 **created_at** | **Time** |  | [optional] 
 **updated_at** | **Time** |  | [optional] 
 
@@ -41,7 +41,7 @@ instance = Phrase::Automation.new(id: nil,
                                  tags: nil,
                                  cron_schedule: nil,
                                  time_zone: nil,
-                                 account: nil,
+                                 minimum_key_count: nil,
                                  created_at: nil,
                                  updated_at: nil)
 ```

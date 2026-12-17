@@ -35,7 +35,8 @@ module Phrase
 
     attr_accessor :time_zone
 
-    attr_accessor :account
+    # Minimum number of keys a scheduled run needs to create a job. Only set for `schedule` automations.
+    attr_accessor :minimum_key_count
 
     attr_accessor :created_at
 
@@ -80,7 +81,7 @@ module Phrase
         :'tags' => :'tags',
         :'cron_schedule' => :'cron_schedule',
         :'time_zone' => :'time_zone',
-        :'account' => :'account',
+        :'minimum_key_count' => :'minimum_key_count',
         :'created_at' => :'created_at',
         :'updated_at' => :'updated_at'
       }
@@ -103,7 +104,7 @@ module Phrase
         :'tags' => :'Array<String>',
         :'cron_schedule' => :'String',
         :'time_zone' => :'String',
-        :'account' => :'Account',
+        :'minimum_key_count' => :'Integer',
         :'created_at' => :'DateTime',
         :'updated_at' => :'DateTime'
       }
@@ -113,6 +114,7 @@ module Phrase
     def self.openapi_nullable
       Set.new([
         :'job_owner_id',
+        :'minimum_key_count',
       ])
     end
 
@@ -193,8 +195,8 @@ module Phrase
         self.time_zone = attributes[:'time_zone']
       end
 
-      if attributes.key?(:'account')
-        self.account = attributes[:'account']
+      if attributes.key?(:'minimum_key_count')
+        self.minimum_key_count = attributes[:'minimum_key_count']
       end
 
       if attributes.key?(:'created_at')
@@ -218,7 +220,7 @@ module Phrase
     def valid?
       status_validator = EnumAttributeValidator.new('String', ["inactive", "active", "error"])
       return false unless status_validator.valid?(@status)
-      trigger_validator = EnumAttributeValidator.new('String', ["schedule", "upload"])
+      trigger_validator = EnumAttributeValidator.new('String', ["schedule", "upload", "upload_batch"])
       return false unless trigger_validator.valid?(@trigger)
       true
     end
@@ -236,7 +238,7 @@ module Phrase
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] trigger Object to be assigned
     def trigger=(trigger)
-      validator = EnumAttributeValidator.new('String', ["schedule", "upload"])
+      validator = EnumAttributeValidator.new('String', ["schedule", "upload", "upload_batch"])
       unless validator.valid?(trigger)
         fail ArgumentError, "invalid value for \"trigger\", must be one of #{validator.allowable_values}."
       end
@@ -262,7 +264,7 @@ module Phrase
           tags == o.tags &&
           cron_schedule == o.cron_schedule &&
           time_zone == o.time_zone &&
-          account == o.account &&
+          minimum_key_count == o.minimum_key_count &&
           created_at == o.created_at &&
           updated_at == o.updated_at
     end
@@ -276,7 +278,7 @@ module Phrase
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, status, trigger, status_filters, project_id, project_ids, job_template_id, job_owner_id, include_only_updated_locales, include_branches, tags, cron_schedule, time_zone, account, created_at, updated_at].hash
+      [id, name, status, trigger, status_filters, project_id, project_ids, job_template_id, job_owner_id, include_only_updated_locales, include_branches, tags, cron_schedule, time_zone, minimum_key_count, created_at, updated_at].hash
     end
 
     # Builds the object from hash

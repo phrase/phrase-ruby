@@ -13,6 +13,7 @@ Name | Type | Description | Notes
 **job_ids** | **Array&lt;String&gt;** | Identifiers of the jobs created during this automation run. | [optional] 
 **project** | [**AutomationEventProject**](AutomationEventProject.md) |  | [optional] 
 **details** | **String** | Error message describing the failure when state is &#x60;failure&#x60;; null otherwise. | [optional] 
+**skip_reason** | **String** | Why a successful run created no job on purpose; null otherwise. | [optional] 
 
 ## Code Sample
 
@@ -27,7 +28,8 @@ instance = Phrase::AutomationEvent.new(id: nil,
                                  jobs_created: nil,
                                  job_ids: nil,
                                  project: nil,
-                                 details: nil)
+                                 details: nil,
+                                 skip_reason: nil)
 ```
 
 

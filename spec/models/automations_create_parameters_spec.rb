@@ -29,7 +29,7 @@ describe 'AutomationsCreateParameters' do
   describe 'test attribute "trigger"' do
     it 'should work' do
       # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
-      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["schedule", "upload"])
+      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["schedule", "upload", "upload_batch"])
       # validator.allowable_values.each do |value|
       #   expect { @instance.trigger = value }.not_to raise_error
       # end
@@ -65,6 +65,12 @@ describe 'AutomationsCreateParameters' do
   end
 
   describe 'test attribute "cron_schedule"' do
+    it 'should work' do
+      # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
+    end
+  end
+
+  describe 'test attribute "minimum_key_count"' do
     it 'should work' do
       # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
     end

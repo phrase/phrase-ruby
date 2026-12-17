@@ -4,13 +4,13 @@ All URIs are relative to *https://api.phrase.com/v2*
 
 Method | HTTP request | Description
 ------------- | ------------- | -------------
-[**automation_activate**](AutomationsApi.md#automation_activate) | **POST** /accounts/{account_id}/automations/{automation_id}/activate | Activate an automation
+[**automation_activate**](AutomationsApi.md#automation_activate) | **POST** /accounts/{account_id}/automations/{id}/activate | Activate an automation
 [**automation_create**](AutomationsApi.md#automation_create) | **POST** /accounts/{account_id}/automations | Create an automation
-[**automation_deactivate**](AutomationsApi.md#automation_deactivate) | **POST** /accounts/{account_id}/automations/{automation_id}/deactivate | Deactivate an automation
-[**automation_delete**](AutomationsApi.md#automation_delete) | **DELETE** /accounts/{account_id}/automations/{automation_id} | Destroy automation
-[**automation_show**](AutomationsApi.md#automation_show) | **GET** /accounts/{account_id}/automations/{automation_id} | Get a single automation
-[**automation_trigger**](AutomationsApi.md#automation_trigger) | **POST** /accounts/{account_id}/automations/{automation_id}/trigger | Trigger an automation
-[**automation_update**](AutomationsApi.md#automation_update) | **PATCH** /accounts/{account_id}/automations/{automation_id} | Update an automation
+[**automation_deactivate**](AutomationsApi.md#automation_deactivate) | **POST** /accounts/{account_id}/automations/{id}/deactivate | Deactivate an automation
+[**automation_delete**](AutomationsApi.md#automation_delete) | **DELETE** /accounts/{account_id}/automations/{id} | Destroy automation
+[**automation_show**](AutomationsApi.md#automation_show) | **GET** /accounts/{account_id}/automations/{id} | Get a single automation
+[**automation_trigger**](AutomationsApi.md#automation_trigger) | **POST** /accounts/{account_id}/automations/{id}/trigger | Trigger an automation
+[**automation_update**](AutomationsApi.md#automation_update) | **PATCH** /accounts/{account_id}/automations/{id} | Update an automation
 [**automations_list**](AutomationsApi.md#automations_list) | **GET** /accounts/{account_id}/automations | List automations
 
 
@@ -418,7 +418,7 @@ end
 api_instance = Phrase::AutomationsApi.new
 account_id = 'account_id_example' # String | Account ID
 id = 'id_example' # String | ID
-automations_create_parameters1 = Phrase::AutomationsCreateParameters1.new({name: 'Scheduled Job Automation - Hourly', trigger: 'schedule', project_ids: ["abcd1234cdef1234abcd1234cdef1234"], status_filters: ['unverified']}) # AutomationsCreateParameters1 | 
+automations_create_parameters1 = Phrase::AutomationsCreateParameters1.new # AutomationsCreateParameters1 | 
 opts = {
   x_phrase_app_otp: 'x_phrase_app_otp_example' # String | Two-Factor-Authentication token (optional)
 }
@@ -485,7 +485,7 @@ account_id = 'account_id_example' # String | Account ID
 opts = {
   x_phrase_app_otp: 'x_phrase_app_otp_example', # String | Two-Factor-Authentication token (optional)
   page: 1, # Integer | Page number
-  per_page: 25 # Integer | Limit on the number of objects to be returned, between 1 and 100. 25 by default
+  per_page: 10 # Integer | Limit on the number of objects to be returned, between 1 and 100. 10 by default
 }
 
 begin
@@ -505,7 +505,7 @@ Name | Type | Description  | Notes
  **account_id** | **String**| Account ID | 
  **x_phrase_app_otp** | **String**| Two-Factor-Authentication token (optional) | [optional] 
  **page** | **Integer**| Page number | [optional] 
- **per_page** | **Integer**| Limit on the number of objects to be returned, between 1 and 100. 25 by default | [optional] 
+ **per_page** | **Integer**| Limit on the number of objects to be returned, between 1 and 100. 10 by default | [optional] 
 
 ### Return type
 

@@ -13,7 +13,7 @@ module Phrase
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_phrase_app_otp Two-Factor-Authentication token (optional)
     # @option opts [Integer] :page Page number
-    # @option opts [Integer] :per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default
+    # @option opts [Integer] :per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default
     # @option opts [String] :automation_id Filter events to a single automation by its ID.
     # @option opts [String] :state Filter events by outcome state. Unrecognized values are ignored.
     # @option opts [String] :triggered_by Filter events by what triggered the automation run. Unrecognized values are ignored.
@@ -33,7 +33,7 @@ module Phrase
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_phrase_app_otp Two-Factor-Authentication token (optional)
     # @option opts [Integer] :page Page number
-    # @option opts [Integer] :per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default
+    # @option opts [Integer] :per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default
     # @option opts [String] :automation_id Filter events to a single automation by its ID.
     # @option opts [String] :state Filter events by outcome state. Unrecognized values are ignored.
     # @option opts [String] :triggered_by Filter events by what triggered the automation run. Unrecognized values are ignored.
@@ -115,7 +115,7 @@ module Phrase
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_phrase_app_otp Two-Factor-Authentication token (optional)
     # @option opts [Integer] :page Page number
-    # @option opts [Integer] :per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default
+    # @option opts [Integer] :per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default
     # @option opts [String] :state Filter events by outcome state. Unrecognized values are ignored.
     # @option opts [String] :triggered_by Filter events by what triggered the automation run. Unrecognized values are ignored.
     # @option opts [String] :project_id Filter events by project ID. Accepts a single ID or a comma-separated list of IDs.
@@ -135,7 +135,7 @@ module Phrase
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_phrase_app_otp Two-Factor-Authentication token (optional)
     # @option opts [Integer] :page Page number
-    # @option opts [Integer] :per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default
+    # @option opts [Integer] :per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default
     # @option opts [String] :state Filter events by outcome state. Unrecognized values are ignored.
     # @option opts [String] :triggered_by Filter events by what triggered the automation run. Unrecognized values are ignored.
     # @option opts [String] :project_id Filter events by project ID. Accepts a single ID or a comma-separated list of IDs.
@@ -164,7 +164,7 @@ module Phrase
         fail ArgumentError, "invalid value for \"triggered_by\", must be one of #{allowable_values}"
       end
       # resource path
-      local_var_path = '/accounts/{account_id}/automations/{automation_id}/events'.sub('{' + 'account_id' + '}', CGI.escape(account_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
+      local_var_path = '/accounts/{account_id}/automations/{id}/events'.sub('{' + 'account_id' + '}', CGI.escape(account_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}

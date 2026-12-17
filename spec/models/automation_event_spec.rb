@@ -82,4 +82,14 @@ describe 'AutomationEvent' do
     end
   end
 
+  describe 'test attribute "skip_reason"' do
+    it 'should work' do
+      # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
+      # validator = Petstore::EnumTest::EnumAttributeValidator.new('String', ["below_minimum_key_count"])
+      # validator.allowable_values.each do |value|
+      #   expect { @instance.skip_reason = value }.not_to raise_error
+      # end
+    end
+  end
+
 end

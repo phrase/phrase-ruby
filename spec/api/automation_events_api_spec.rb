@@ -27,7 +27,7 @@ describe 'AutomationEventsApi' do
   # @param [Hash] opts the optional parameters
   # @option opts [String] :x_phrase_app_otp Two-Factor-Authentication token (optional)
   # @option opts [Integer] :page Page number
-  # @option opts [Integer] :per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default
+  # @option opts [Integer] :per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default
   # @option opts [String] :automation_id Filter events to a single automation by its ID.
   # @option opts [String] :state Filter events by outcome state. Unrecognized values are ignored.
   # @option opts [String] :triggered_by Filter events by what triggered the automation run. Unrecognized values are ignored.
@@ -50,7 +50,7 @@ describe 'AutomationEventsApi' do
   # @param [Hash] opts the optional parameters
   # @option opts [String] :x_phrase_app_otp Two-Factor-Authentication token (optional)
   # @option opts [Integer] :page Page number
-  # @option opts [Integer] :per_page Limit on the number of objects to be returned, between 1 and 100. 25 by default
+  # @option opts [Integer] :per_page Limit on the number of objects to be returned, between 1 and 100. 10 by default
   # @option opts [String] :state Filter events by outcome state. Unrecognized values are ignored.
   # @option opts [String] :triggered_by Filter events by what triggered the automation run. Unrecognized values are ignored.
   # @option opts [String] :project_id Filter events by project ID. Accepts a single ID or a comma-separated list of IDs.

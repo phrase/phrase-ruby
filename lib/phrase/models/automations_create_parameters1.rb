@@ -22,6 +22,9 @@ module Phrase
     # along with time_zone, specifies when the scheduled automation is supposed to run
     attr_accessor :cron_schedule
 
+    # Only for `schedule` automations. A scheduled run that would add fewer keys than this to a job is skipped; its event has `skip_reason: below_minimum_key_count`. Between 1 and 500000. Defaults to 1. 
+    attr_accessor :minimum_key_count
+
     # along with cron_schedule, specifies when the scheduled automation is supposed to run
     attr_accessor :time_zone
 
@@ -66,6 +69,7 @@ module Phrase
         :'status_filters' => :'status_filters',
         :'tags' => :'tags',
         :'cron_schedule' => :'cron_schedule',
+        :'minimum_key_count' => :'minimum_key_count',
         :'time_zone' => :'time_zone',
         :'job_owner_id' => :'job_owner_id',
         :'include_only_updated_locales' => :'include_only_updated_locales',
@@ -83,6 +87,7 @@ module Phrase
         :'status_filters' => :'Array<String>',
         :'tags' => :'Array<String>',
         :'cron_schedule' => :'String',
+        :'minimum_key_count' => :'Integer',
         :'time_zone' => :'String',
         :'job_owner_id' => :'String',
         :'include_only_updated_locales' => :'Boolean',
@@ -145,6 +150,10 @@ module Phrase
         self.cron_schedule = attributes[:'cron_schedule']
       end
 
+      if attributes.key?(:'minimum_key_count')
+        self.minimum_key_count = attributes[:'minimum_key_count']
+      end
+
       if attributes.key?(:'time_zone')
         self.time_zone = attributes[:'time_zone']
       end
@@ -166,20 +175,12 @@ module Phrase
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
-      if @name.nil?
-        invalid_properties.push('invalid value for "name", name cannot be nil.')
+      if !@minimum_key_count.nil? && @minimum_key_count > 500000
+        invalid_properties.push('invalid value for "minimum_key_count", must be smaller than or equal to 500000.')
       end
 
-      if @trigger.nil?
-        invalid_properties.push('invalid value for "trigger", trigger cannot be nil.')
-      end
-
-      if @project_ids.nil?
-        invalid_properties.push('invalid value for "project_ids", project_ids cannot be nil.')
-      end
-
-      if @status_filters.nil?
-        invalid_properties.push('invalid value for "status_filters", status_filters cannot be nil.')
+      if !@minimum_key_count.nil? && @minimum_key_count < 1
+        invalid_properties.push('invalid value for "minimum_key_count", must be greater than or equal to 1.')
       end
 
       invalid_properties
@@ -188,23 +189,35 @@ module Phrase
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
-      return false if @name.nil?
-      return false if @trigger.nil?
-      trigger_validator = EnumAttributeValidator.new('String', ["schedule", "upload"])
+      trigger_validator = EnumAttributeValidator.new('String', ["schedule", "upload", "upload_batch"])
       return false unless trigger_validator.valid?(@trigger)
-      return false if @project_ids.nil?
-      return false if @status_filters.nil?
+      return false if !@minimum_key_count.nil? && @minimum_key_count > 500000
+      return false if !@minimum_key_count.nil? && @minimum_key_count < 1
       true
     end
 
     # Custom attribute writer method checking allowed values (enum).
     # @param [Object] trigger Object to be assigned
     def trigger=(trigger)
-      validator = EnumAttributeValidator.new('String', ["schedule", "upload"])
+      validator = EnumAttributeValidator.new('String', ["schedule", "upload", "upload_batch"])
       unless validator.valid?(trigger)
         fail ArgumentError, "invalid value for \"trigger\", must be one of #{validator.allowable_values}."
       end
       @trigger = trigger
+    end
+
+    # Custom attribute writer method with validation
+    # @param [Object] minimum_key_count Value to be assigned
+    def minimum_key_count=(minimum_key_count)
+      if !minimum_key_count.nil? && minimum_key_count > 500000
+        fail ArgumentError, 'invalid value for "minimum_key_count", must be smaller than or equal to 500000.'
+      end
+
+      if !minimum_key_count.nil? && minimum_key_count < 1
+        fail ArgumentError, 'invalid value for "minimum_key_count", must be greater than or equal to 1.'
+      end
+
+      @minimum_key_count = minimum_key_count
     end
 
     # Checks equality by comparing each attribute.
@@ -219,6 +232,7 @@ module Phrase
           status_filters == o.status_filters &&
           tags == o.tags &&
           cron_schedule == o.cron_schedule &&
+          minimum_key_count == o.minimum_key_count &&
           time_zone == o.time_zone &&
           job_owner_id == o.job_owner_id &&
           include_only_updated_locales == o.include_only_updated_locales &&
@@ -234,7 +248,7 @@ module Phrase
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, trigger, project_ids, job_template_id, status_filters, tags, cron_schedule, time_zone, job_owner_id, include_only_updated_locales, include_branches].hash
+      [name, trigger, project_ids, job_template_id, status_filters, tags, cron_schedule, minimum_key_count, time_zone, job_owner_id, include_only_updated_locales, include_branches].hash
     end
 
     # Builds the object from hash

@@ -28,6 +28,9 @@ module Phrase
     # Error message describing the failure when state is `failure`; null otherwise.
     attr_accessor :details
 
+    # Why a successful run created no job on purpose; null otherwise.
+    attr_accessor :skip_reason
+
     class EnumAttributeValidator
       attr_reader :datatype
       attr_reader :allowable_values
@@ -61,7 +64,8 @@ module Phrase
         :'jobs_created' => :'jobs_created',
         :'job_ids' => :'job_ids',
         :'project' => :'project',
-        :'details' => :'details'
+        :'details' => :'details',
+        :'skip_reason' => :'skip_reason'
       }
     end
 
@@ -76,14 +80,16 @@ module Phrase
         :'jobs_created' => :'Integer',
         :'job_ids' => :'Array<String>',
         :'project' => :'AutomationEventProject',
-        :'details' => :'String'
+        :'details' => :'String',
+        :'skip_reason' => :'String'
       }
     end
 
     # List of attributes with nullable: true
     def self.openapi_nullable
       Set.new([
-        :'details'
+        :'details',
+        :'skip_reason'
       ])
     end
 
@@ -139,6 +145,10 @@ module Phrase
       if attributes.key?(:'details')
         self.details = attributes[:'details']
       end
+
+      if attributes.key?(:'skip_reason')
+        self.skip_reason = attributes[:'skip_reason']
+      end
     end
 
     # Show invalid properties with the reasons. Usually used together with valid?
@@ -155,6 +165,8 @@ module Phrase
       return false unless state_validator.valid?(@state)
       triggered_by_validator = EnumAttributeValidator.new('String', ["manual", "schedule", "upload", "upload_batch"])
       return false unless triggered_by_validator.valid?(@triggered_by)
+      skip_reason_validator = EnumAttributeValidator.new('String', ["below_minimum_key_count"])
+      return false unless skip_reason_validator.valid?(@skip_reason)
       true
     end
 
@@ -178,6 +190,16 @@ module Phrase
       @triggered_by = triggered_by
     end
 
+    # Custom attribute writer method checking allowed values (enum).
+    # @param [Object] skip_reason Object to be assigned
+    def skip_reason=(skip_reason)
+      validator = EnumAttributeValidator.new('String', ["below_minimum_key_count"])
+      unless validator.valid?(skip_reason)
+        fail ArgumentError, "invalid value for \"skip_reason\", must be one of #{validator.allowable_values}."
+      end
+      @skip_reason = skip_reason
+    end
+
     # Checks equality by comparing each attribute.
     # @param [Object] Object to be compared
     def ==(o)
@@ -191,7 +213,8 @@ module Phrase
           jobs_created == o.jobs_created &&
           job_ids == o.job_ids &&
           project == o.project &&
-          details == o.details
+          details == o.details &&
+          skip_reason == o.skip_reason
     end
 
     # @see the `==` method
@@ -203,7 +226,7 @@ module Phrase
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, automation_id, state, triggered_by, created_at, jobs_created, job_ids, project, details].hash
+      [id, automation_id, state, triggered_by, created_at, jobs_created, job_ids, project, details, skip_reason].hash
     end
 
     # Builds the object from hash
