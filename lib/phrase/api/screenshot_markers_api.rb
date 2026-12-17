@@ -91,12 +91,13 @@ module Phrase
     # Delete an existing screenshot marker.
     # @param project_id [String] Project ID
     # @param screenshot_id [String] Screenshot ID
+    # @param id [String] ID
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_phrase_app_otp Two-Factor-Authentication token (optional)
     # @option opts [String] :branch specify the branch to use
     # @return [nil]
-    def screenshot_marker_delete(project_id, screenshot_id, opts = {})
-      data, _status_code, _headers = screenshot_marker_delete_with_http_info(project_id, screenshot_id, opts)
+    def screenshot_marker_delete(project_id, screenshot_id, id, opts = {})
+      data, _status_code, _headers = screenshot_marker_delete_with_http_info(project_id, screenshot_id, id, opts)
       data
     end
 
@@ -104,11 +105,12 @@ module Phrase
     # Delete an existing screenshot marker.
     # @param project_id [String] Project ID
     # @param screenshot_id [String] Screenshot ID
+    # @param id [String] ID
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_phrase_app_otp Two-Factor-Authentication token (optional)
     # @option opts [String] :branch specify the branch to use
     # @return [Array<(Response, Integer, Hash)>] Response<(nil, response status code and response headers
-    def screenshot_marker_delete_with_http_info(project_id, screenshot_id, opts = {})
+    def screenshot_marker_delete_with_http_info(project_id, screenshot_id, id, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ScreenshotMarkersApi.screenshot_marker_delete ...'
       end
@@ -120,8 +122,12 @@ module Phrase
       if @api_client.config.client_side_validation && screenshot_id.nil?
         fail ArgumentError, "Missing the required parameter 'screenshot_id' when calling ScreenshotMarkersApi.screenshot_marker_delete"
       end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ScreenshotMarkersApi.screenshot_marker_delete"
+      end
       # resource path
-      local_var_path = '/projects/{project_id}/screenshots/{screenshot_id}/markers'.sub('{' + 'project_id' + '}', CGI.escape(project_id.to_s)).sub('{' + 'screenshot_id' + '}', CGI.escape(screenshot_id.to_s))
+      local_var_path = '/projects/{project_id}/screenshots/{screenshot_id}/markers/{id}'.sub('{' + 'project_id' + '}', CGI.escape(project_id.to_s)).sub('{' + 'screenshot_id' + '}', CGI.escape(screenshot_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}
@@ -247,12 +253,13 @@ module Phrase
     # Update an existing screenshot marker.
     # @param project_id [String] Project ID
     # @param screenshot_id [String] Screenshot ID
+    # @param id [String] ID
     # @param screenshot_marker_update_parameters [ScreenshotMarkerUpdateParameters] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_phrase_app_otp Two-Factor-Authentication token (optional)
     # @return [ScreenshotMarker]
-    def screenshot_marker_update(project_id, screenshot_id, screenshot_marker_update_parameters, opts = {})
-      data, _status_code, _headers = screenshot_marker_update_with_http_info(project_id, screenshot_id, screenshot_marker_update_parameters, opts)
+    def screenshot_marker_update(project_id, screenshot_id, id, screenshot_marker_update_parameters, opts = {})
+      data, _status_code, _headers = screenshot_marker_update_with_http_info(project_id, screenshot_id, id, screenshot_marker_update_parameters, opts)
       data
     end
 
@@ -260,11 +267,12 @@ module Phrase
     # Update an existing screenshot marker.
     # @param project_id [String] Project ID
     # @param screenshot_id [String] Screenshot ID
+    # @param id [String] ID
     # @param screenshot_marker_update_parameters [ScreenshotMarkerUpdateParameters] 
     # @param [Hash] opts the optional parameters
     # @option opts [String] :x_phrase_app_otp Two-Factor-Authentication token (optional)
     # @return [Array<(Response<(ScreenshotMarker)>, Integer, Hash)>] Response<(ScreenshotMarker)> data, response status code and response headers
-    def screenshot_marker_update_with_http_info(project_id, screenshot_id, screenshot_marker_update_parameters, opts = {})
+    def screenshot_marker_update_with_http_info(project_id, screenshot_id, id, screenshot_marker_update_parameters, opts = {})
       if @api_client.config.debugging
         @api_client.config.logger.debug 'Calling API: ScreenshotMarkersApi.screenshot_marker_update ...'
       end
@@ -276,12 +284,16 @@ module Phrase
       if @api_client.config.client_side_validation && screenshot_id.nil?
         fail ArgumentError, "Missing the required parameter 'screenshot_id' when calling ScreenshotMarkersApi.screenshot_marker_update"
       end
+      # verify the required parameter 'id' is set
+      if @api_client.config.client_side_validation && id.nil?
+        fail ArgumentError, "Missing the required parameter 'id' when calling ScreenshotMarkersApi.screenshot_marker_update"
+      end
       # verify the required parameter 'screenshot_marker_update_parameters' is set
       if @api_client.config.client_side_validation && screenshot_marker_update_parameters.nil?
         fail ArgumentError, "Missing the required parameter 'screenshot_marker_update_parameters' when calling ScreenshotMarkersApi.screenshot_marker_update"
       end
       # resource path
-      local_var_path = '/projects/{project_id}/screenshots/{screenshot_id}/markers'.sub('{' + 'project_id' + '}', CGI.escape(project_id.to_s)).sub('{' + 'screenshot_id' + '}', CGI.escape(screenshot_id.to_s))
+      local_var_path = '/projects/{project_id}/screenshots/{screenshot_id}/markers/{id}'.sub('{' + 'project_id' + '}', CGI.escape(project_id.to_s)).sub('{' + 'screenshot_id' + '}', CGI.escape(screenshot_id.to_s)).sub('{' + 'id' + '}', CGI.escape(id.to_s))
 
       # query parameters
       query_params = opts[:query_params] || {}

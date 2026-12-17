@@ -14,6 +14,9 @@ module Phrase
 
     attr_accessor :use_ordinal_rules
 
+    # Max. number of characters translations for this key can have.
+    attr_accessor :max_characters_allowed
+
     attr_accessor :tags
 
     attr_accessor :data_type
@@ -27,8 +30,6 @@ module Phrase
     attr_accessor :name_plural
 
     attr_accessor :comments_count
-
-    attr_accessor :max_characters_allowed
 
     attr_accessor :screenshot_url
 
@@ -53,6 +54,7 @@ module Phrase
         :'name_hash' => :'name_hash',
         :'plural' => :'plural',
         :'use_ordinal_rules' => :'use_ordinal_rules',
+        :'max_characters_allowed' => :'max_characters_allowed',
         :'tags' => :'tags',
         :'data_type' => :'data_type',
         :'created_at' => :'created_at',
@@ -60,7 +62,6 @@ module Phrase
         :'linked_key' => :'linked_key',
         :'name_plural' => :'name_plural',
         :'comments_count' => :'comments_count',
-        :'max_characters_allowed' => :'max_characters_allowed',
         :'screenshot_url' => :'screenshot_url',
         :'unformatted' => :'unformatted',
         :'xml_space_preserve' => :'xml_space_preserve',
@@ -80,6 +81,7 @@ module Phrase
         :'name_hash' => :'String',
         :'plural' => :'Boolean',
         :'use_ordinal_rules' => :'Boolean',
+        :'max_characters_allowed' => :'Integer',
         :'tags' => :'Array<String>',
         :'data_type' => :'String',
         :'created_at' => :'DateTime',
@@ -87,7 +89,6 @@ module Phrase
         :'linked_key' => :'TranslationKeyLinkedKey',
         :'name_plural' => :'String',
         :'comments_count' => :'Integer',
-        :'max_characters_allowed' => :'Integer',
         :'screenshot_url' => :'String',
         :'unformatted' => :'Boolean',
         :'xml_space_preserve' => :'Boolean',
@@ -151,6 +152,10 @@ module Phrase
         self.use_ordinal_rules = attributes[:'use_ordinal_rules']
       end
 
+      if attributes.key?(:'max_characters_allowed')
+        self.max_characters_allowed = attributes[:'max_characters_allowed']
+      end
+
       if attributes.key?(:'tags')
         if (value = attributes[:'tags']).is_a?(Array)
           self.tags = value
@@ -179,10 +184,6 @@ module Phrase
 
       if attributes.key?(:'comments_count')
         self.comments_count = attributes[:'comments_count']
-      end
-
-      if attributes.key?(:'max_characters_allowed')
-        self.max_characters_allowed = attributes[:'max_characters_allowed']
       end
 
       if attributes.key?(:'screenshot_url')
@@ -240,6 +241,7 @@ module Phrase
           name_hash == o.name_hash &&
           plural == o.plural &&
           use_ordinal_rules == o.use_ordinal_rules &&
+          max_characters_allowed == o.max_characters_allowed &&
           tags == o.tags &&
           data_type == o.data_type &&
           created_at == o.created_at &&
@@ -247,7 +249,6 @@ module Phrase
           linked_key == o.linked_key &&
           name_plural == o.name_plural &&
           comments_count == o.comments_count &&
-          max_characters_allowed == o.max_characters_allowed &&
           screenshot_url == o.screenshot_url &&
           unformatted == o.unformatted &&
           xml_space_preserve == o.xml_space_preserve &&
@@ -266,7 +267,7 @@ module Phrase
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [id, name, description, name_hash, plural, use_ordinal_rules, tags, data_type, created_at, updated_at, linked_key, name_plural, comments_count, max_characters_allowed, screenshot_url, unformatted, xml_space_preserve, original_file, format_value_type, creator, custom_metadata].hash
+      [id, name, description, name_hash, plural, use_ordinal_rules, max_characters_allowed, tags, data_type, created_at, updated_at, linked_key, name_plural, comments_count, screenshot_url, unformatted, xml_space_preserve, original_file, format_value_type, creator, custom_metadata].hash
     end
 
     # Builds the object from hash

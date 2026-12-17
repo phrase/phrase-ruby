@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **name_hash** | **String** |  | [optional] 
 **plural** | **Boolean** |  | [optional] 
 **use_ordinal_rules** | **Boolean** |  | [optional] 
+**max_characters_allowed** | **Integer** | Max. number of characters translations for this key can have. | [optional] 
 **tags** | **Array&lt;String&gt;** |  | [optional] 
 **data_type** | **String** |  | [optional] 
 **created_at** | **Time** |  | [optional] 
@@ -17,7 +18,6 @@ Name | Type | Description | Notes
 **linked_key** | [**TranslationKeyLinkedKey**](TranslationKeyLinkedKey.md) |  | [optional] 
 **name_plural** | **String** |  | [optional] 
 **comments_count** | **Integer** |  | [optional] 
-**max_characters_allowed** | **Integer** |  | [optional] 
 **screenshot_url** | **String** |  | [optional] 
 **unformatted** | **Boolean** |  | [optional] 
 **xml_space_preserve** | **Boolean** |  | [optional] 
@@ -37,6 +37,7 @@ instance = Phrase::TranslationKeyDetails.new(id: nil,
                                  name_hash: nil,
                                  plural: nil,
                                  use_ordinal_rules: nil,
+                                 max_characters_allowed: nil,
                                  tags: nil,
                                  data_type: nil,
                                  created_at: nil,
@@ -44,7 +45,6 @@ instance = Phrase::TranslationKeyDetails.new(id: nil,
                                  linked_key: nil,
                                  name_plural: nil,
                                  comments_count: nil,
-                                 max_characters_allowed: nil,
                                  screenshot_url: nil,
                                  unformatted: nil,
                                  xml_space_preserve: nil,

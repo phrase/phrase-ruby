@@ -40,6 +40,7 @@ describe 'ScreenshotMarkersApi' do
   # Delete an existing screenshot marker.
   # @param project_id Project ID
   # @param screenshot_id Screenshot ID
+  # @param id ID
   # @param [Hash] opts the optional parameters
   # @option opts [String] :x_phrase_app_otp Two-Factor-Authentication token (optional)
   # @option opts [String] :branch specify the branch to use
@@ -71,6 +72,7 @@ describe 'ScreenshotMarkersApi' do
   # Update an existing screenshot marker.
   # @param project_id Project ID
   # @param screenshot_id Screenshot ID
+  # @param id ID
   # @param screenshot_marker_update_parameters 
   # @param [Hash] opts the optional parameters
   # @option opts [String] :x_phrase_app_otp Two-Factor-Authentication token (optional)

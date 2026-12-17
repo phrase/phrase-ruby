@@ -5,9 +5,9 @@ All URIs are relative to *https://api.phrase.com/v2*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**screenshot_marker_create**](ScreenshotMarkersApi.md#screenshot_marker_create) | **POST** /projects/{project_id}/screenshots/{screenshot_id}/markers | Create a screenshot marker
-[**screenshot_marker_delete**](ScreenshotMarkersApi.md#screenshot_marker_delete) | **DELETE** /projects/{project_id}/screenshots/{screenshot_id}/markers | Delete a screenshot marker
+[**screenshot_marker_delete**](ScreenshotMarkersApi.md#screenshot_marker_delete) | **DELETE** /projects/{project_id}/screenshots/{screenshot_id}/markers/{id} | Delete a screenshot marker
 [**screenshot_marker_show**](ScreenshotMarkersApi.md#screenshot_marker_show) | **GET** /projects/{project_id}/screenshots/{screenshot_id}/markers/{id} | Get a single screenshot marker
-[**screenshot_marker_update**](ScreenshotMarkersApi.md#screenshot_marker_update) | **PATCH** /projects/{project_id}/screenshots/{screenshot_id}/markers | Update a screenshot marker
+[**screenshot_marker_update**](ScreenshotMarkersApi.md#screenshot_marker_update) | **PATCH** /projects/{project_id}/screenshots/{screenshot_id}/markers/{id} | Update a screenshot marker
 [**screenshot_markers_list**](ScreenshotMarkersApi.md#screenshot_markers_list) | **GET** /projects/{project_id}/screenshots/{id}/markers | List screenshot markers
 
 
@@ -79,7 +79,7 @@ Response<([**ScreenshotMarker**](ScreenshotMarker.md))>
 
 ## screenshot_marker_delete
 
-> screenshot_marker_delete(project_id, screenshot_id, opts)
+> screenshot_marker_delete(project_id, screenshot_id, id, opts)
 
 Delete a screenshot marker
 
@@ -104,6 +104,7 @@ end
 api_instance = Phrase::ScreenshotMarkersApi.new
 project_id = 'project_id_example' # String | Project ID
 screenshot_id = 'screenshot_id_example' # String | Screenshot ID
+id = 'id_example' # String | ID
 opts = {
   x_phrase_app_otp: 'x_phrase_app_otp_example', # String | Two-Factor-Authentication token (optional)
   branch: 'my-feature-branch' # String | specify the branch to use
@@ -111,7 +112,7 @@ opts = {
 
 begin
   #Delete a screenshot marker
-  api_instance.screenshot_marker_delete(project_id, screenshot_id, opts)
+  api_instance.screenshot_marker_delete(project_id, screenshot_id, id, opts)
 rescue Phrase::ApiError => e
   puts "Exception when calling ScreenshotMarkersApi->screenshot_marker_delete: #{e}"
 end
@@ -124,6 +125,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **project_id** | **String**| Project ID | 
  **screenshot_id** | **String**| Screenshot ID | 
+ **id** | **String**| ID | 
  **x_phrase_app_otp** | **String**| Two-Factor-Authentication token (optional) | [optional] 
  **branch** | **String**| specify the branch to use | [optional] 
 
@@ -210,7 +212,7 @@ Response<([**ScreenshotMarker**](ScreenshotMarker.md))>
 
 ## screenshot_marker_update
 
-> ScreenshotMarker screenshot_marker_update(project_id, screenshot_id, screenshot_marker_update_parameters, opts)
+> ScreenshotMarker screenshot_marker_update(project_id, screenshot_id, id, screenshot_marker_update_parameters, opts)
 
 Update a screenshot marker
 
@@ -235,6 +237,7 @@ end
 api_instance = Phrase::ScreenshotMarkersApi.new
 project_id = 'project_id_example' # String | Project ID
 screenshot_id = 'screenshot_id_example' # String | Screenshot ID
+id = 'id_example' # String | ID
 screenshot_marker_update_parameters = Phrase::ScreenshotMarkerUpdateParameters.new # ScreenshotMarkerUpdateParameters | 
 opts = {
   x_phrase_app_otp: 'x_phrase_app_otp_example' # String | Two-Factor-Authentication token (optional)
@@ -242,7 +245,7 @@ opts = {
 
 begin
   #Update a screenshot marker
-  result = api_instance.screenshot_marker_update(project_id, screenshot_id, screenshot_marker_update_parameters, opts)
+  result = api_instance.screenshot_marker_update(project_id, screenshot_id, id, screenshot_marker_update_parameters, opts)
   pp result
 rescue Phrase::ApiError => e
   puts "Exception when calling ScreenshotMarkersApi->screenshot_marker_update: #{e}"
@@ -256,6 +259,7 @@ Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
  **project_id** | **String**| Project ID | 
  **screenshot_id** | **String**| Screenshot ID | 
+ **id** | **String**| ID | 
  **screenshot_marker_update_parameters** | [**ScreenshotMarkerUpdateParameters**](ScreenshotMarkerUpdateParameters.md)|  | 
  **x_phrase_app_otp** | **String**| Two-Factor-Authentication token (optional) | [optional] 
 
