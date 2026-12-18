@@ -26,8 +26,11 @@ module Phrase
     # Enable automatic import of translations triggered by pushes to the repository.
     attr_accessor :auto_import
 
-    # Personal access token for the git provider. Required when `connection_type` is `token` or `self_hosted`; not used for `github_app`. Accepted only when the request is authenticated via an `Authorization: Bearer` header or HTTP Basic credentials. When the request is authenticated via the `access_token` query or body parameter, this field is not accepted and the request returns `422`. 
+    # Personal access token for the git provider. Required when `connection_type` is `token` or `self_hosted`; not used for `github_app`. Accepted only when the request is authenticated via an `Authorization: Bearer` header or HTTP Basic credentials. When the request is authenticated via the `access_token` query or body parameter, this field is not accepted and the request returns `422`. This parameter is deprecated. Please use `git_access_token` instead. 
     attr_accessor :access_token
+
+    # Git access token for the repository. Always used as the git credential, regardless of how the request is authenticated. When both `access_token` and `git_access_token` are supplied, `git_access_token` takes precedence. 
+    attr_accessor :git_access_token
 
     # Custom API endpoint URL for self-hosted Git instances. Required when `connection_type` is `self_hosted`.
     attr_accessor :custom_api_endpoint
@@ -74,6 +77,7 @@ module Phrase
         :'pr_branch' => :'pr_branch',
         :'auto_import' => :'auto_import',
         :'access_token' => :'access_token',
+        :'git_access_token' => :'git_access_token',
         :'custom_api_endpoint' => :'custom_api_endpoint',
         :'owner_id' => :'owner_id',
         :'export_triggers' => :'export_triggers',
@@ -93,6 +97,7 @@ module Phrase
         :'pr_branch' => :'String',
         :'auto_import' => :'Boolean',
         :'access_token' => :'String',
+        :'git_access_token' => :'String',
         :'custom_api_endpoint' => :'String',
         :'owner_id' => :'String',
         :'export_triggers' => :'Array<String>',
@@ -158,6 +163,10 @@ module Phrase
 
       if attributes.key?(:'access_token')
         self.access_token = attributes[:'access_token']
+      end
+
+      if attributes.key?(:'git_access_token')
+        self.git_access_token = attributes[:'git_access_token']
       end
 
       if attributes.key?(:'custom_api_endpoint')
@@ -260,6 +269,7 @@ module Phrase
           pr_branch == o.pr_branch &&
           auto_import == o.auto_import &&
           access_token == o.access_token &&
+          git_access_token == o.git_access_token &&
           custom_api_endpoint == o.custom_api_endpoint &&
           owner_id == o.owner_id &&
           export_triggers == o.export_triggers &&
@@ -275,7 +285,7 @@ module Phrase
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [project_id, name, git_provider, connection_type, repo_name, base_branch, pr_branch, auto_import, access_token, custom_api_endpoint, owner_id, export_triggers, export_schedule].hash
+      [project_id, name, git_provider, connection_type, repo_name, base_branch, pr_branch, auto_import, access_token, git_access_token, custom_api_endpoint, owner_id, export_triggers, export_schedule].hash
     end
 
     # Builds the object from hash

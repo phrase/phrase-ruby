@@ -8,8 +8,11 @@ module Phrase
     # Code of the user to assign as owner. Requires `manage_github_sync?` permission on the project; returns `403` if not satisfied. 
     attr_accessor :owner_id
 
-    # Replaces the stored git provider access token. Only accepted for syncs that connect via a personal or self-hosted access token; returns `422` for syncs using other authentication methods. The new token must be able to access the same repository the sync is already configured for. When the request is authenticated via the `access_token` query or body parameter, this field is not applied and the stored token remains unchanged. Never returned in the response. 
+    # Replaces the stored git provider access token. Only accepted for syncs that connect via a personal or self-hosted access token; returns `422` for syncs using other authentication methods. The new token must be able to access the same repository the sync is already configured for. When the request is authenticated via the `access_token` query or body parameter, this field is not applied and the stored token remains unchanged. Never returned in the response. This parameter is deprecated. Please use `git_access_token` instead. 
     attr_accessor :access_token
+
+    # Git access token for the repository. Always used as the git credential, regardless of how the request is authenticated. When both `access_token` and `git_access_token` are supplied, `git_access_token` takes precedence. Submitting a blank value returns a 422 error. Never returned in the response. 
+    attr_accessor :git_access_token
 
     # Replaces the current set of automatic export triggers. Requires `manage_github_sync?` permission on the project and the automatic export feature to be enabled for the account. Accepted values: `schedule`, `branch_merged`, `job_completed`. 
     attr_accessor :export_triggers
@@ -44,6 +47,7 @@ module Phrase
         :'name' => :'name',
         :'owner_id' => :'owner_id',
         :'access_token' => :'access_token',
+        :'git_access_token' => :'git_access_token',
         :'export_triggers' => :'export_triggers',
         :'export_schedule' => :'export_schedule'
       }
@@ -55,6 +59,7 @@ module Phrase
         :'name' => :'String',
         :'owner_id' => :'String',
         :'access_token' => :'String',
+        :'git_access_token' => :'String',
         :'export_triggers' => :'Array<String>',
         :'export_schedule' => :'RepoSyncUpdateParametersExportSchedule'
       }
@@ -93,6 +98,10 @@ module Phrase
         self.access_token = attributes[:'access_token']
       end
 
+      if attributes.key?(:'git_access_token')
+        self.git_access_token = attributes[:'git_access_token']
+      end
+
       if attributes.key?(:'export_triggers')
         if (value = attributes[:'export_triggers']).is_a?(Array)
           self.export_triggers = value
@@ -125,6 +134,7 @@ module Phrase
           name == o.name &&
           owner_id == o.owner_id &&
           access_token == o.access_token &&
+          git_access_token == o.git_access_token &&
           export_triggers == o.export_triggers &&
           export_schedule == o.export_schedule
     end
@@ -138,7 +148,7 @@ module Phrase
     # Calculates hash code according to all attributes.
     # @return [Integer] Hash code
     def hash
-      [name, owner_id, access_token, export_triggers, export_schedule].hash
+      [name, owner_id, access_token, git_access_token, export_triggers, export_schedule].hash
     end
 
     # Builds the object from hash

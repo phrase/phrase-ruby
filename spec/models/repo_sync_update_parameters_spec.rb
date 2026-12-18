@@ -38,6 +38,12 @@ describe 'RepoSyncUpdateParameters' do
     end
   end
 
+  describe 'test attribute "git_access_token"' do
+    it 'should work' do
+      # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
+    end
+  end
+
   describe 'test attribute "export_triggers"' do
     it 'should work' do
       # assertion here. ref: https://www.relishapp.com/rspec/rspec-expectations/docs/built-in-matchers
