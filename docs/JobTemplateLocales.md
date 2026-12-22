@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  | [optional] 
+**id** | **String** |  | 
 **job_template** | [**JobTemplatePreview**](JobTemplatePreview.md) |  | [optional] 
 **locale** | [**LocalePreviewGlobal**](LocalePreviewGlobal.md) |  | [optional] 
 **users** | [**Array&lt;LocaleUserPreview&gt;**](LocaleUserPreview.md) |  | [optional] 

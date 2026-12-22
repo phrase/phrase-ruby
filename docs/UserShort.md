@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  | [optional] 
+**id** | **String** |  | 
 **username** | **String** |  | [optional] 
 **name** | **String** |  | [optional] 
 **gravatar_uid** | **String** |  | [optional] 

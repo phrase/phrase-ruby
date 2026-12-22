@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  | [optional] 
+**id** | **String** |  | 
 **name** | **String** |  | [optional] 
 **project_role** | **String** |  | [optional] 
 **main_format** | **String** |  | [optional] 

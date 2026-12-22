@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  | [optional] 
+**id** | **String** |  | 
 **note** | **String** |  | [optional] 
 **token_last_eight** | **String** |  | [optional] 
 **hashed_token** | **String** |  | [optional] 

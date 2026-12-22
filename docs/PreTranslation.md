@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  | [optional] 
+**id** | **String** |  | 
 **status** | **String** | Current execution state of the pre-translation job. Jobs start as &#x60;pending&#x60; while queued, transition to &#x60;running&#x60; while executing, and settle to &#x60;success&#x60; or &#x60;error&#x60;.  | [optional] 
 **translatable_type** | **String** | Resource type that was pre-translated. | [optional] 
 **translatable_id** | **String** | ID of the targeted resource (locale ID, job ID, key ID, or upload ID). | [optional] 

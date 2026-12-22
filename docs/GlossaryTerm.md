@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  | [optional] 
+**id** | **String** |  | 
 **term** | **String** |  | [optional] 
 **description** | **String** |  | [optional] 
 **translatable** | **Boolean** |  | [optional] 

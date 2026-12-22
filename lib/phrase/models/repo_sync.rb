@@ -184,6 +184,10 @@ module Phrase
     # @return Array for valid properties with the reasons
     def list_invalid_properties
       invalid_properties = Array.new
+      if @id.nil?
+        invalid_properties.push('invalid value for "id", id cannot be nil.')
+      end
+
       if !@name.nil? && @name.to_s.length > 100
         invalid_properties.push('invalid value for "name", the character length must be smaller than or equal to 100.')
       end
@@ -194,6 +198,7 @@ module Phrase
     # Check to see if the all the properties in the model are valid
     # @return true if the model is valid
     def valid?
+      return false if @id.nil?
       return false if !@name.nil? && @name.to_s.length > 100
       true
     end

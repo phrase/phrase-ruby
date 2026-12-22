@@ -4,7 +4,7 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**id** | **String** |  | [optional] 
+**id** | **String** |  | 
 **callback_url** | **String** |  | [optional] 
 **description** | **String** |  | [optional] 
 **events** | **Array&lt;String&gt;** |  | [optional] 
